@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jarvis - Personal AI Assistant</title>
+    <link rel="stylesheet" href="h<link rel="stylesheet" href="https://pyscript.net/releases/2026.1.1/core.css" />
+    <script type="module" src="https://pyscript.net/releases/2026.1.1/core.js"></script><link rel="stylesheet" href="https://pyscript.net/releases/2026.1.1/core.css" />
+    <script type="module" src="https://pyscript.net/releases/2026.1.1/core.js"></script>ttps://pyscript.net/releases/2026.1.1/core.css" />
+    <script type="module" src="https://pyscript.net/releases/2026.1.1/core.js"></script>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #02022b;
+            --secondary-color: #06046d;
+            --accent-color: #010980;
+            --highlight-color: #f3f2f5;
+            --text-color: #f6f6f7;
+            --jarvis-gold: #fafafd;
+        }
+        
+        body {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--secondary-color);
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgb(10, 10, 10);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            color: var(--jarvis-gold);
+            font-size: 2.5rem;
+        }
+        
+        .logo-text h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(to right, var(--jarvis-gold), #0d0df7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            color: var(--highlight-color);
+            letter-spacing: 3px;
+            margin-top: 5px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 1.1rem;
+        }
+        
+        nav a:hover {
+            color: var(--jarvis-gold);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--jarvis-gold), #0d0df7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: var(--highlight-color);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--jarvis-gold);
+            color: var(--primary-color);
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(14, 14, 13, 0.918);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(15, 15, 15, 0.959);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: var(--secondary-color);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: var(--jarvis-gold);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .feature-card {
+            background-color: rgba(8, 8, 8, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: var(--jarvis-gold);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--jarvis-gold);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Chatbot Section */
+        .chatbot-section {
+            padding: 80px 0;
+            background-color: var(--primary-color);
+        }
+        
+        .chatbot-container {
+            display: flex;
+            flex-direction: column;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .chatbot-header {
+            background-color: var(--secondary-color);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(14, 13, 13, 0.966);
+        }
+        
+        .chatbot-header h3 {
+            font-size: 1.8rem;
+            color: var(--jarvis-gold);
+        }
+        
+        .chatbot-messages {
+            height: 400px;
+            padding: 20px;
+            overflow-y: auto;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        .message {
+            margin-bottom: 20px;
+            display: flex;
+        }
+        
+        .user-message {
+            justify-content: flex-end;
+        }
+        
+        .jarvis-message {
+            justify-content: flex-start;
+        }
+        
+        .message-content {
+            max-width: 70%;
+            padding: 15px 20px;
+            border-radius: 20px;
+            font-size: 1rem;
+        }
+        
+        .user-message .message-content {
+            background-color: var(--jarvis-gold);
+            color: var(--primary-color);
+            border-bottom-right-radius: 5px;
+        }
+        
+        .jarvis-message .message-content {
+            background-color: var(--accent-color);
+            color: var(--text-color);
+            border-bottom-left-radius: 5px;
+        }
+        
+        .chatbot-input {
+            display: flex;
+            background-color: var(--secondary-color);
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .chatbot-input input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+        
+        .chatbot-input input:focus {
+            outline: 2px solid var(--jarvis-gold);
+        }
+        
+        .chatbot-input button {
+            background-color: var(--jarvis-gold);
+            color: var(--primary-color);
+            border: none;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            margin-left: 15px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-size: 1.2rem;
+        }
+        
+        .chatbot-input button:hover {
+            background-color: #0f0f0f;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .copyright {
+            color: var(--highlight-color);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .social-icons a {
+            color: var(--text-color);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--jarvis-gold);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 20px;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>JARVIS</h1>
+                        <p>AI ASSISTANT</p>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#chatbot">Chatbot</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Your Personal AI Assistant</h2>
+            <p>Jarvis is a Python-based AI chatbot that understands natural language, performs tasks, and provides a human-like conversational experience. From setting reminders to checking weather, Jarvis is here to assist you.</p>
+            <a href="#chatbot" class="cta-button">Try Jarvis Now</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Jarvis Capabilities</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Smart Reminders</h3>
+                    <p>Set reminders for important tasks and events. Jarvis will notify you at the right time, helping you stay organized and productive.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Advanced Calculations</h3>
+                    <p>Perform complex mathematical calculations with natural language. Just ask Jarvis to calculate anything from simple arithmetic to advanced equations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cloud-sun"></i>
+                    </div>
+                    <h3>Weather Updates</h3>
+                    <p>Get real-time weather information for any location. Jarvis fetches current conditions, forecasts, and more to help you plan your day.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Web Integration</h3>
+                    <p>Access information from the internet, open web pages, and fetch data online. Jarvis serves as your gateway to the web.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-conversation"></i>
+                    </div>
+                    <h3>Natural Conversations</h3>
+                    <p>Experience human-like conversations with advanced NLP techniques. Jarvis understands context and responds intelligently.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3>Task Automation</h3>
+                    <p>Automate daily tasks like opening applications, telling date/time, fetching information, and more with simple voice or text commands.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot Section -->
+    <section class="chatbot-section" id="chatbot">
+        <div class="container">
+            <h2 class="section-title">Talk to Jarvis</h2>
+            <div class="chatbot-container">
+                <div class="chatbot-header">
+                    <h3><i class="fas fa-robot"></i> Jarvis AI Assistant</h3>
+                </div>
+                <div class="chatbot-messages" id="chat-messages">
+                    <div class="message jarvis-message">
+                        <div class="message-content">
+                            Hello, I'm Jarvis. How can I assist you today? You can ask me about weather, set reminders, perform calculations, or just chat!
+                        </div>
+                    </div>
+                </div>
+                <div class="chatbot-input">
+                    <input type="text" id="user-input" placeholder="Type your message here...">
+                    <button id="send-btn"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="about">
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>JARVIS</h1>
+                        <p>AI ASSISTANT</p>
+                    </div>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2023 Jarvis AI Assistant. All rights reserved.</p>
+                    <p>Python-based NLP chatbot prototype for personal virtual assistance.</p>
+                </div>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-python"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Chatbot functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatMessages = document.getElementById('chat-messages');
+            const userInput = document.getElementById('user-input');
+            const sendBtn = document.getElementById('send-btn');
+            
+            // Predefined responses for the chatbot
+            const jarvisResponses = {
+                'hello': 'Hello! How can I assist you today?',
+                'hi': 'Hi there! What can I do for you?',
+                'how are you': 'I am functioning optimally, thank you for asking! How can I help you?',
+                'weather': 'I can check the weather for any location. Please tell me which city you want to know about.',
+                'reminder': 'I can help you set reminders. Just tell me what you want to be reminded about and when.',
+                'calculate': 'I can perform calculations. Try asking me something like "What is 15 multiplied by 27?"',
+                'time': `The current time is ${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}.`,
+                'date': `Today is ${new Date().toLocaleDateString()}.`,
+                'thanks': 'You\'re welcome! Is there anything else I can help you with?',
+                'bye': 'Goodbye! Feel free to return if you need assistance.',
+                'what can you do': 'I can set reminders, perform calculations, check weather, open web pages, have natural conversations, and help with various tasks!'
+            };
+            
+            
+            // Function to add a message to the chat
+            function addMessage(message, isUser) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message');
+                messageDiv.classList.add(isUser ? 'user-message' : 'jarvis-message');
+                
+                const contentDiv = document.createElement('div');
+                contentDiv.classList.add('message-content');
+                contentDiv.textContent = message;
+                
+                messageDiv.appendChild(contentDiv);
+                chatMessages.appendChild(messageDiv);
+                
+                // Scroll to the bottom
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            // Function to process user input and generate a response
+            function processInput(input) {
+                input = input.toLowerCase().trim();
+                
+                // Check for specific keywords in the input
+                let response = "I'm not sure I understand. Can you please rephrase?";
+                
+                for (const [key, value] of Object.entries(jarvisResponses)) {
+                    if (input.includes(key)) {
+                        response = value;
+                        break;
+                    }
+                }
+                
+                // Handle calculations
+                if (input.includes('calculate') || input.includes('what is') || input.includes('+') || input.includes('-') || input.includes('*') || input.includes('/')) {
+                    if (input.includes('+') || input.includes('-') || input.includes('*') || input.includes('/')) {
+                        try {
+                            // Extract mathematical expression
+                            const expression = input.replace(/[^0-9\+\-\*\/\.\(\)]/g, '');
+                            if (expression) {
+                                const result = eval(expression);
+                                response = `The result is: ${result}`;
+                            }
+                        } catch (error) {
+                            response = "I couldn't calculate that. Please try a different expression.";
+                        }
+                    }
+                }
+                
+                return response;
+            }
+            
+            // Function to handle sending a message
+            function sendMessage() {
+                const message = userInput.value.trim();
+                
+                if (message) {
+                    // Add user message
+                    addMessage(message, true);
+                    
+                    // Clear input
+                    userInput.value = '';
+                    
+                    // Simulate Jarvis thinking
+                    setTimeout(() => {
+                        // Generate and add Jarvis response
+                        const response = processInput(message);
+                        addMessage(response, false);
+                    }, 800);
+                }
+            }
+            
+            // Event listeners
+            sendBtn.addEventListener('click', sendMessage);
+            
+            userInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId.startsWith('#')) {
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // CTA button smooth scroll
+            document.querySelector('.cta-button').addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetElement = document.querySelector('#chatbot');
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+<pyscript src="jarvis.py"></pyscript>
+</html>
